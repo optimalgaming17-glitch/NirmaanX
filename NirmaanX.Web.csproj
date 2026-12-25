@@ -100,6 +100,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="About.aspx" />
+    <Content Include="Assets\Images\Banners\banner-01.jpg" />
+    <Content Include="Assets\Images\Banners\banner-02.jpg" />
+    <Content Include="Assets\Images\Banners\banner-03.jpg" />
+    <Content Include="Assets\Images\Banners\banner-04.jpg" />
+    <Content Include="Assets\Images\Logo\logo-white.png" />
+    <Content Include="Assets\Images\Logo\logo.png" />
     <Content Include="Contact.aspx" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
@@ -117,6 +123,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\CSS\login.css" />
     <Content Include="Content\CSS\nirmaanx.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Database\01_CreateDatabase.sql" />
@@ -144,6 +151,7 @@
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
+    <Content Include="Pages\Account\Login.aspx" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -215,6 +223,7 @@
       <DependentUpon>About.aspx</DependentUpon>
     </Compile>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="BLL\AuthBLL.cs" />
     <Compile Include="Contact.aspx.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -222,6 +231,8 @@
     <Compile Include="Contact.aspx.designer.cs">
       <DependentUpon>Contact.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DAL\DatabaseHelper.cs" />
+    <Compile Include="DAL\UserDAL.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -231,6 +242,16 @@
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\SessionHelper.cs" />
+    <Compile Include="Helpers\PasswordHelper.cs" />
+    <Compile Include="Models\UserModel.cs" />
+    <Compile Include="Pages\Account\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Pages\Account\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Site.Master.cs">
@@ -258,13 +279,11 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Assets\Icons\" />
-    <Folder Include="Assets\Images\Banners\" />
-    <Folder Include="Assets\Images\Logo\" />
-    <Folder Include="BLL\" />
-    <Folder Include="DAL\" />
-    <Folder Include="Helpers\" />
-    <Folder Include="Models\" />
-    <Folder Include="Pages\Account\" />
+    <Folder Include="Pages\Admin\" />
+    <Folder Include="Pages\Authority\" />
+    <Folder Include="Pages\School\" />
+    <Folder Include="Pages\Supporter\" />
+    <Folder Include="Pages\Verifier\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
