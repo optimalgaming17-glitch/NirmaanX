@@ -117,8 +117,30 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\CSS\nirmaanx.css" />
     <Content Include="Content\Site.css" />
     <Content Include="Database\01_CreateDatabase.sql" />
+    <Content Include="Database\01_Roles.sql" />
+    <Content Include="Database\02_Users.sql" />
+    <Content Include="Database\03_UserRoles.sql" />
+    <Content Include="Database\04_Schools.sql" />
+    <Content Include="Database\05_SchoolMembers.sql" />
+    <Content Include="Database\06_SchoolApprovalHistory.sql" />
+    <Content Include="Database\07_RequirementCategories.sql" />
+    <Content Include="Database\08_FacilityAssessments.sql" />
+    <Content Include="Database\09_Requirements.sql" />
+    <Content Include="Database\10_RequirementEvidence.sql" />
+    <Content Include="Database\11_RequirementStatusHistory.sql" />
+    <Content Include="Database\12_Verifications.sql" />
+    <Content Include="Database\13_PriorityAssessments..sql" />
+    <Content Include="Database\14_AuthorityMappings.sql" />
+    <Content Include="Database\15_RequirementAssignments.sql" />
+    <Content Include="Database\16_SupportCommitments.sql" />
+    <Content Include="Database\17_Activities.sql" />
+    <Content Include="Database\18_ProgressUpdates.sql" />
+    <Content Include="Database\19_ImpactRecords.sql" />
+    <Content Include="Database\20_Notifications.sql" />
+    <Content Include="Database\21_AuditLogs.sql" />
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
@@ -235,6 +257,14 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Assets\Icons\" />
+    <Folder Include="Assets\Images\Banners\" />
+    <Folder Include="Assets\Images\Logo\" />
+    <Folder Include="BLL\" />
+    <Folder Include="DAL\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Models\" />
+    <Folder Include="Pages\Account\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

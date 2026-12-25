@@ -1,0 +1,693 @@
+﻿
+/* =========================================
+   NIRMAANX - GLOBAL DESIGN SYSTEM
+   Version: 1.0
+   ========================================= */
+
+:root {
+    --primary: #0D2942;
+    --primary-dark: #081D30;
+    --secondary: #DF9000;
+    --secondary-hover: #C47D00;
+    --cream: #FAE9CC;
+    --white: #FFFFFF;
+    --background: #F5F5F5;
+    --text: #17263A;
+    --muted: #64748B;
+    --border: #D9DEE5;
+    --success: #198754;
+    --danger: #DC3545;
+    --warning: #FFC107;
+    --font-body: "Segoe UI", Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+    --radius: 8px;
+    --shadow: 0 4px 14px rgba(13, 41, 66, 0.08);
+}
+
+/* RESET */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+    a:hover {
+        color: var(--secondary-hover);
+    }
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary);
+    margin-top: 0;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* COMMON CONTAINER */
+
+.nx-container {
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 32px;
+    margin: 0 auto;
+}
+
+/* BUTTONS */
+
+.nx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nx-btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+    .nx-btn-primary:hover {
+        background: var(--primary-dark);
+        color: var(--white);
+    }
+
+.nx-btn-saffron {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+    .nx-btn-saffron:hover {
+        background: var(--secondary-hover);
+        color: var(--primary-dark);
+    }
+
+.nx-btn-outline {
+    background: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+    .nx-btn-outline:hover {
+        background: var(--primary);
+        color: var(--white);
+    }
+
+/* FORM CONTROLS */
+
+.nx-input,
+.nx-select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+    .nx-input:focus,
+    .nx-select:focus {
+        border-color: var(--primary);
+        outline: 2px solid rgba(13, 41, 66, 0.2);
+        outline-offset: 1px;
+    }
+
+/* COMMON CARD */
+
+.nx-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.nx-card-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 14px 20px;
+    font-weight: 600;
+}
+
+.nx-card-body {
+    padding: 20px;
+}
+
+/* SECTION HEADINGS */
+
+.nx-section {
+    padding: 40px 0;
+}
+
+.nx-section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.nx-section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.nx-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 12px;
+    z-index: 9999;
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 18px;
+}
+
+    .nx-skip-link:focus {
+        top: 10px;
+    }
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .nx-container {
+        padding: 0 16px;
+    }
+
+    .nx-section {
+        padding: 28px 0;
+    }
+
+    .nx-section-title {
+        font-size: 25px;
+    }
+
+    .nx-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* END OF GLOBAL DESIGN SYSTEM */
+
+/* =========================================
+   NIRMAANX - MASTER PAGE STYLING
+   ========================================= */
+
+/* ACCESSIBILITY TOOLBAR */
+
+.nx-topbar {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.nx-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 38px;
+}
+
+.nx-portal-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+}
+
+.nx-accessibility {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+    .nx-accessibility a {
+        color: #fff;
+    }
+
+    .nx-accessibility button {
+        background: transparent;
+        border: none;
+        color: #fff;
+        font-size: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 3px;
+    }
+
+        .nx-accessibility button:hover,
+        .nx-accessibility a:hover {
+            color: var(--cream);
+        }
+
+.nx-separator {
+    color: #a7b5c3;
+}
+
+.nx-language {
+    background: var(--cream);
+    color: var(--primary);
+    border-radius: 4px;
+    padding: 3px 12px;
+    font-weight: 600;
+}
+
+/* MAIN HEADER */
+
+.nx-header {
+    background: #fff;
+}
+
+.nx-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 108px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.nx-brand {
+    display: block;
+    flex-shrink: 0;
+}
+
+    .nx-brand img {
+        display: block;
+        width: 340px;
+        max-width: 100%;
+    }
+
+.nx-tagline {
+    border-left: 1px solid #b5bdc6;
+    padding-left: 20px;
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nx-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.nx-header-search {
+    display: flex;
+    width: 320px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+    .nx-header-search input {
+        width: 100%;
+        min-width: 0;
+        padding: 11px 12px;
+        border: none;
+        background: #f8f9fa;
+        font-family: inherit;
+        font-size: 0.8rem;
+    }
+
+    .nx-header-search button {
+        padding: 10px 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+    }
+
+.nx-login {
+    white-space: nowrap;
+}
+
+/* NAVIGATION */
+
+.nx-navbar {
+    background: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    position: relative;
+    z-index: 100;
+}
+
+.nx-nav-menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .nx-nav-menu > li {
+        position: relative;
+    }
+
+        .nx-nav-menu > li > a,
+        .nx-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            background: transparent;
+            border: none;
+            white-space: nowrap;
+        }
+
+button.nx-nav-link {
+    cursor: pointer;
+}
+
+    .nx-nav-menu > li > a:hover,
+    button.nx-nav-link:hover,
+    .nx-dropdown.nx-open > button {
+        background: var(--secondary);
+        color: var(--primary-dark);
+    }
+
+.nx-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 235px;
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    border-top: 3px solid var(--secondary);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    list-style: none;
+    z-index: 200;
+}
+
+.nx-dropdown.nx-open > .nx-dropdown-menu {
+    display: block;
+}
+
+.nx-dropdown-menu a,
+.nx-dropdown-menu span {
+    display: block;
+    padding: 12px 16px;
+    color: var(--primary);
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 0.9rem;
+}
+
+    .nx-dropdown-menu a:hover {
+        background: var(--cream);
+    }
+
+.nx-dropdown-menu span {
+    color: var(--muted);
+}
+
+.nx-mobile-toggle {
+    display: none;
+}
+
+/* MAIN CONTENT */
+
+#mainContent {
+    min-height: 400px;
+}
+
+/* FOOTER */
+
+.nx-footer {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nx-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.nx-footer-brand img {
+    width: 270px;
+    display: block;
+}
+
+.nx-footer-brand p {
+    font-size: 0.8rem;
+    color: #dce5ed;
+}
+
+.nx-footer-column {
+    border-left: 1px solid rgba(255,255,255,0.25);
+    padding-left: 25px;
+}
+
+    .nx-footer-column h4 {
+        color: #ffd477;
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .nx-footer-column a,
+    .nx-footer-column span {
+        display: block;
+        color: #e8edf2;
+        font-size: 0.85rem;
+        margin-bottom: 7px;
+    }
+
+        .nx-footer-column a:hover {
+            color: #ffd477;
+        }
+
+    .nx-footer-column p {
+        font-size: 0.85rem;
+        color: #e8edf2;
+    }
+
+    .nx-footer-column i {
+        margin-right: 7px;
+    }
+
+.nx-footer-bottom {
+    background: #f7efe3;
+    color: var(--primary);
+    padding: 14px 0;
+    font-size: 0.8rem;
+}
+
+.nx-footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nx-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+/* HIGH CONTRAST */
+
+.nx-high-contrast,
+.nx-high-contrast header,
+.nx-high-contrast main,
+.nx-high-contrast footer,
+.nx-high-contrast nav,
+.nx-high-contrast .nx-footer-bottom,
+.nx-high-contrast .nx-dropdown-menu {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+    .nx-high-contrast a,
+    .nx-high-contrast h1,
+    .nx-high-contrast h2,
+    .nx-high-contrast h3,
+    .nx-high-contrast h4,
+    .nx-high-contrast p,
+    .nx-high-contrast span,
+    .nx-high-contrast .nx-tagline {
+        color: #fff !important;
+    }
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .nx-tagline {
+        display: none;
+    }
+
+    .nx-brand img {
+        width: 290px;
+    }
+
+    .nx-nav-menu > li > a,
+    .nx-nav-link {
+        padding: 13px 12px;
+        font-size: 0.85rem;
+    }
+
+    .nx-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .nx-topbar-inner {
+        flex-direction: column;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        gap: 7px;
+    }
+
+    .nx-accessibility {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nx-header-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nx-brand img {
+        width: 270px;
+    }
+
+    .nx-header-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .nx-header-search {
+        width: auto;
+        flex: 1;
+    }
+
+    .nx-mobile-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        color: #fff;
+        border: none;
+        padding: 14px 0;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .nx-nav-menu {
+        display: none;
+        flex-direction: column;
+    }
+
+        .nx-nav-menu.nx-menu-open {
+            display: flex;
+        }
+
+        .nx-nav-menu > li > a,
+        .nx-nav-link {
+            justify-content: flex-start;
+            width: 100%;
+            padding: 12px;
+        }
+
+    .nx-dropdown-menu {
+        position: static;
+        box-shadow: none;
+        width: 100%;
+    }
+
+    .nx-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .nx-footer-column {
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        padding: 18px 0 0;
+    }
+
+    .nx-footer-bottom-inner {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* END OF MASTER PAGE STYLING */
+
