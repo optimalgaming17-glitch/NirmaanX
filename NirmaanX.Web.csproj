@@ -296,6 +296,7 @@
     <Folder Include="Pages\School\" />
     <Folder Include="Pages\Supporter\" />
     <Folder Include="Pages\Verifier\" />
+    <Folder Include="prompts\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
