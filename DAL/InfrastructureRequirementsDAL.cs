@@ -12,12 +12,13 @@ namespace NirmaanX.Web.DAL
         // active primary School Representatives may write.
         private static string Access(string schoolId, bool write)
         {
-            return @"EXISTS (SELECT 1 FROM dbo.Schools s
-                INNER JOIN dbo.SchoolMembers sm ON sm.SchoolID=s.SchoolID
+            // Keep the inner school alias distinct from the outer school alias (s).
+            return @"EXISTS (SELECT 1 FROM dbo.Schools authSchool
+                INNER JOIN dbo.SchoolMembers sm ON sm.SchoolID=authSchool.SchoolID
                 INNER JOIN dbo.Users u ON u.UserID=sm.UserID
                 INNER JOIN dbo.UserRoles ur ON ur.UserID=u.UserID
                 INNER JOIN dbo.Roles ro ON ro.RoleID=ur.RoleID
-                WHERE s.SchoolID=" + schoolId + @" AND s.VerificationStatus=N'Approved'
+                WHERE authSchool.SchoolID=" + schoolId + @" AND authSchool.VerificationStatus=N'Approved'
                 AND sm.UserID=@UserID AND sm.IsActive=1 AND u.IsActive=1
                 AND ro.IsActive=1 AND ro.RoleName=N'School Representative'"
                 + (write ? " AND sm.IsPrimary=1" : "") + ")";
