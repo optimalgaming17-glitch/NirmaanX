@@ -189,6 +189,11 @@
     <Content Include="docs\06_ARCHITECTURE_DECISIONS.md" />
     <Content Include="docs\07_INTEGRATION_GUIDE.md" />
     <Content Include="docs\ZIP_SNAPSHOT_MANIFEST.md" />
+    <Content Include="prompts\DEVELOPER_1_HARSH_CORE_AUTH_INTEGRATION.md" />
+    <Content Include="prompts\DEVELOPER_2_SCHOOL_MANAGEMENT.md" />
+    <Content Include="prompts\DEVELOPER_3_INFRASTRUCTURE_REQUIREMENTS.md" />
+    <Content Include="prompts\DEVELOPER_4_VERIFICATION_SUPPORT.md" />
+    <Content Include="prompts\MASTER_SHARED_ACCOUNT_RULES.md" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -296,7 +301,6 @@
     <Folder Include="Pages\School\" />
     <Folder Include="Pages\Supporter\" />
     <Folder Include="Pages\Verifier\" />
-    <Folder Include="prompts\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
