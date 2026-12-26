@@ -314,6 +314,47 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\DownstreamWorkflowModels.cs" />
+    <Compile Include="DAL\DownstreamWorkflowDAL.cs" />
+    <Compile Include="BLL\DownstreamWorkflowBLL.cs" />
+    <Compile Include="Pages\AdminSupport\DownstreamWorkflowPage.cs" />
+    <Content Include="Pages\AdminSupport\PriorityAssessment.aspx" />
+    <Compile Include="Pages\AdminSupport\PriorityAssessment.aspx.cs">
+      <DependentUpon>PriorityAssessment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\PriorityAssessment.aspx.designer.cs">
+      <DependentUpon>PriorityAssessment.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Pages\AdminSupport\AuthorityAssignments.aspx" />
+    <Compile Include="Pages\AdminSupport\AuthorityAssignments.aspx.cs">
+      <DependentUpon>AuthorityAssignments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\AuthorityAssignments.aspx.designer.cs">
+      <DependentUpon>AuthorityAssignments.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Pages\AdminSupport\SupportCommitments.aspx" />
+    <Compile Include="Pages\AdminSupport\SupportCommitments.aspx.cs">
+      <DependentUpon>SupportCommitments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\SupportCommitments.aspx.designer.cs">
+      <DependentUpon>SupportCommitments.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Pages\AdminSupport\ImplementationProgress.aspx" />
+    <Compile Include="Pages\AdminSupport\ImplementationProgress.aspx.cs">
+      <DependentUpon>ImplementationProgress.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\ImplementationProgress.aspx.designer.cs">
+      <DependentUpon>ImplementationProgress.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Pages\AdminSupport\ImpactRecords.aspx" />
+    <Compile Include="Pages\AdminSupport\ImpactRecords.aspx.cs">
+      <DependentUpon>ImpactRecords.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\ImpactRecords.aspx.designer.cs">
+      <DependentUpon>ImpactRecords.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Assets\Icons\" />
     <Folder Include="Pages\Admin\" />

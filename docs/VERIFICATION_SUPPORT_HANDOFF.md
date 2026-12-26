@@ -26,5 +26,25 @@ Branch `feature/admin-support` on the personal fork, from the actual upstream br
 5. Wrong role/anonymous/revoked role/other evidence ID/draft/wrong approved-school state must deny. Concurrent stale RowVersion from two tabs cannot write a second decision. Check transaction rollback on write failure.
 6. Build + runtime evidence pending. Code reviewed statically only; no SQL Server or Windows runtime available here.
 
-### Pending
-Milestones 2–5: priority assessment, authority mapping & assignment, support commitments, activities/progress updates & impact, as well as team-wide transition/permission matrix, notification API and final integration tests. DDL filenames and computed priority values preserved.
+### Remaining workflows (milestones 2–5)
+Five additional Web Forms pages, each with code-behind/designer, plus DownstreamWorkflowModels, DownstreamWorkflowBLL, DownstreamWorkflowDAL and DownstreamWorkflowPage. All 29 application files explicitly registered; no DDL modifications.
+
+- `PriorityAssessment.aspx` (Verifier): Verified → Prioritized, five scores 0–20, SQL-computed TotalScore/PriorityLevel. Priority record, history, audit and requirement status atomic.
+- `AuthorityAssignments.aspx` (Administrator, Authority Representative): admin creates/toggles mapping for selected requirement category/district; assigns to an explicitly selected active Authority Representative. Prioritized → Assigned; assigned representative alone accepts, then starts (Assigned → InProgress). Admin can cancel before work starts with a reason (Assigned → Prioritized); authority finishes assignment only after activities resolved. Shared mapping is not a user-to-district credential, so explicit user assignment is required. Admin-only mapping changes.
+- `SupportCommitments.aspx` (Supporter, Administrator): synthetic or real support proposals for verified onward requirements, exact DDL support types. Supporter views only own commitments; admin accepts/rejects; supporter starts/fulfills; cancellation requires reason. No payment processing, no requirement status transitions by supporters.
+- `ImplementationProgress.aspx` (Administrator, assigned Authority Representative): create activity for active assignment; update progress monotonically 0–100 (100 completes), optional validated JPG/PNG/PDF evidence up to 2 MiB under App_Data/ProgressEvidence. Hold/resume/cancel as permitted. Evidence download scoped to requirement, active role and assigned activity. Signatures are not malware scanning; deployment scanning/storage/orphan reconciliation still required.
+- `ImpactRecords.aspx` (Administrator, assigned Authority Representative): admin completes only when at least one completed assignment and activity exist, no open assignments/activities or accepted/in-progress support. After completion, record positive beneficiary count and actual completion date/outcomes, optionally link a completed activity of the same requirement. Admin closes only once at least one impact exists. No summation of possibly overlapping beneficiary reports.
+
+All lifecycle writes use one requirement row lock, expected RowVersion, active-role checks, same transaction with history/audit. Other workflow writes use scoped IDs and audit. Explicit transitions are conservative proposed team policy; approve final matrix before release. Clarification resubmission and notifications remain pending shared coordination, not fabricated. Active roles and authorization rechecked in SQL. Each workflow uses its own protected page; wrong role denied.
+
+### Consolidated test route
+1. School representative creates and submits a test requirement, uploads evidence.
+2. Active verifier visits VerificationQueue.aspx, starts and verifies it; opens PriorityAssessment.aspx, scores 5 factors (e.g. 18, 17, 20, 15, 10 -> 80, Critical).
+3. Administrator visits AuthorityAssignments.aspx: select requirement; create district/category mapping, select active mapping and synthetic Authority Representative, assign.
+4. Authority Representative opens AuthorityAssignments.aspx: accept assignment, start implementation. Open ImplementationProgress.aspx: create activity, select it, save 40% then 100% with valid evidence, download it; return to AuthorityAssignments.aspx, finish assignment.
+5. Supporter opens SupportCommitments.aspx: propose support. Admin accepts; supporter starts and fulfills. Ensure this is done before requirement completion.
+6. Admin opens ImpactRecords.aspx: mark requirement completed, record beneficiaries and outcomes, close. School Representative tracking must show Closed. Verify all eight workflow tables + history + audit.
+7. Negative tests: wrong role, inactive role, different authority/commitment/requirement IDs, invalid input, stale versions, backwards progress, invalid file, close before impact, no completion while activities open. No live build/SQL verification performed here; run on Windows.
+
+### Remaining integration gates
+Shared auth/logout/navigation, role-specific routing, notifications, clarification/resubmission and full regression/test evidence; no production release claim. Master and Developer 3 PR untouched.

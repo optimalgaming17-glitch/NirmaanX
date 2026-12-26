@@ -31,9 +31,17 @@
 .nx-v .table th {background:#0D2942;color:white;white-space:nowrap}
 .nx-v .nx-note {font-size:.91rem;color:#526678}
 @media(max-width:620px){.nx-v .nx-hero{padding:24px}.nx-v .nx-card{padding:16px}.nx-v .nx-wrap{padding:0 13px}}
+.nx-v .nx-nav {display:flex;gap:7px;flex-wrap:wrap;background:white;border:1px solid #dce3e9;border-radius:12px;padding:9px;margin-bottom:16px}
+.nx-v .nx-nav a {flex:1 1 125px;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:7px;padding:8px;font-weight:700;background:#edf3f8;color:#0D2942;text-decoration:none;text-align:center}
+.nx-v .nx-nav a[aria-current=page] {background:#0D2942;color:#fff}
+.nx-v .nx-form {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;align-items:start}
+.nx-v .nx-field label {display:block;font-weight:700;margin:0 0 6px}
+.nx-v .nx-field input:not([type=submit]),.nx-v .nx-field select,.nx-v .nx-field textarea {width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #9fb1bf;padding:10px 12px;min-height:44px;background:#fff;color:#0D2942}
+.nx-v .nx-field {margin-bottom:12px}
+.nx-v .nx-chip {display:inline-block;background:#e9f2f7;border-radius:18px;padding:7px 14px;font-weight:750}
 </style></asp:Content>
 <asp:Content ID="VerificationMain" ContentPlaceHolderID="MainContent" runat="server">
-<section class="nx-v"><div class="nx-wrap"><header class="nx-hero"><img src='<%= ResolveUrl("~/Assets/Images/Banners/banner-03.jpg") %>' alt="" /><span class="nx-label">Verification &amp; Support · NirmaanX</span><h1>Verification desk</h1><p>Review submitted school needs, examine evidence and record transparent decisions.</p></header><asp:Label ID="lblMessage" runat="server" Visible="false" role="alert"/>
+<section class="nx-v"><div class="nx-wrap"><nav class="nx-nav" aria-label="Workflow modules"><a href="VerificationQueue.aspx" aria-current="page">Verification</a><a href="PriorityAssessment.aspx">Priority</a><a href="AuthorityAssignments.aspx">Authority</a><a href="SupportCommitments.aspx">Support</a><a href="ImplementationProgress.aspx">Progress</a><a href="ImpactRecords.aspx">Impact</a></nav><header class="nx-hero"><img src='<%= ResolveUrl("~/Assets/Images/Banners/banner-03.jpg") %>' alt="" /><span class="nx-label">Verification &amp; Support · NirmaanX</span><h1>Verification desk</h1><p>Review submitted school needs, examine evidence and record transparent decisions.</p></header><asp:Label ID="lblMessage" runat="server" Visible="false" role="alert"/>
 <div class="nx-stats"><div class="nx-stat">New submissions<strong><asp:Label ID="lblSubmitted" runat="server" /></strong></div><div class="nx-stat">Under review<strong><asp:Label ID="lblReview" runat="server" /></strong></div><div class="nx-stat">Critical severity<strong><asp:Label ID="lblCritical" runat="server" /></strong></div></div>
 <div class="nx-card"><h2>Review queue</h2><p class="nx-note">Only submitted and under-review requirements for approved schools are displayed.</p><div class="nx-actions"><asp:Button ID="btnReload" runat="server" Text="Refresh queue" OnClick="ReloadQueue" CssClass="nx-btn" CausesValidation="false"/></div>
 <div class="table-responsive"><asp:GridView ID="gridQueue" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered table-hover" EmptyDataText="No requirements waiting for review."><Columns>
