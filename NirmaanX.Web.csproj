@@ -439,4 +439,9 @@
       <DependentUpon>ImpactRecords.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Workspace\WorkflowDashboard.aspx" />
+    <Compile Include="Pages\Workspace\WorkflowDashboard.aspx.cs"><DependentUpon>WorkflowDashboard.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Workspace\WorkflowDashboard.aspx.designer.cs"><DependentUpon>WorkflowDashboard.aspx</DependentUpon></Compile>
+  </ItemGroup>
 </Project>
