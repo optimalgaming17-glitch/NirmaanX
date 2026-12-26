@@ -1,4 +1,4 @@
-<!-- Proposed entries ONLY. Harsh approval required before editing NirmaanX.Web.csproj. -->
+<!-- Approved 2026-12-26. These entries have been added to the fork's NirmaanX.Web.csproj. -->
 <ItemGroup>
   <Compile Include="BLL\InfrastructureRequirementsBLL.cs" />
   <Compile Include="DAL\InfrastructureRequirementsDAL.cs" />

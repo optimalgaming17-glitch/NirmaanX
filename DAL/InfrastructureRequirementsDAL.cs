@@ -8,8 +8,8 @@ namespace NirmaanX.Web.DAL
 {
     public sealed class InfrastructureRequirementsDAL
     {
-        // Provisional conservative policy: active approved-school members may read;
-        // active primary School Representatives may write. Lead must confirm.
+        // Approved module policy: active approved-school members may read;
+        // active primary School Representatives may write.
         private static string Access(string schoolId, bool write)
         {
             return @"EXISTS (SELECT 1 FROM dbo.Schools s
