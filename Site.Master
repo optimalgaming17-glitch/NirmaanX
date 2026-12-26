@@ -1,69 +1,384 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NirmaanX.Web.SiteMaster" %>
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="NirmaanX.Web.SiteMaster" %>
 
 <!DOCTYPE html>
 
 <html lang="en">
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/bundles/modernizr") %>
-    </asp:PlaceHolder>
+    <title><%: Page.Title %> | NirmaanX</title>
 
-    <webopt:bundlereference runat="server" path="~/Content/css" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" href="~/Content/CSS/nirmaanx.css" runat="server" />
 
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
-<body>
-    <form runat="server">
-        <asp:ScriptManager runat="server">
-            <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
-                <asp:ScriptReference Name="MsAjaxBundle" />
-                <asp:ScriptReference Name="jquery" />
-                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
-                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
-                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
-                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
-                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
-                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
-                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
-                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
-                <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
-            </Scripts>
-        </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-            <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
-                    </ul>
-                </div>
+<body>
+
+<form id="form1" runat="server">
+
+    <!-- ACCESSIBILITY TOOLBAR -->
+
+    <div class="nx-topbar">
+        <div class="nx-container nx-topbar-inner">
+
+            <div class="nx-portal-name">
+                <i class="fa-solid fa-book-open"></i>
+                School Infrastructure Support Portal
             </div>
-        </nav>
-        <div class="container body-content">
-            <asp:ContentPlaceHolder ID="MainContent" runat="server">
-            </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
+
+            <div class="nx-accessibility">
+
+                <a href="#mainContent">Skip to Main Content</a>
+
+                <span class="nx-separator">|</span>
+
+                <button type="button" onclick="changeFont(-1)">A-</button>
+                <button type="button" onclick="changeFont(0)">A</button>
+                <button type="button" onclick="changeFont(1)">A+</button>
+
+                <span class="nx-separator">|</span>
+
+                <button type="button" onclick="toggleContrast()"
+                    aria-label="Toggle high contrast">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+
+                <span class="nx-language">मराठी / English</span>
+
+            </div>
+
         </div>
-    </form>
-    <asp:PlaceHolder runat="server">
-        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder>
+    </div>
+
+    <!-- MAIN HEADER -->
+
+    <header class="nx-header">
+
+        <div class="nx-container nx-header-inner">
+
+            <a href="~/Default.aspx" runat="server"
+                class="nx-brand">
+
+                <img src="~/Assets/Images/Logo/logo.png"
+                    runat="server"
+                    alt="NirmaanX - School Infrastructure Support Platform" />
+
+            </a>
+
+            <div class="nx-tagline">
+                Better School Infrastructure
+                <br />
+                for Brighter Learning
+            </div>
+
+            <div class="nx-header-actions">
+
+                <div class="nx-header-search">
+
+                    <input type="search"
+                        placeholder="Search schools, services, notices..."
+                        aria-label="Search portal"
+                        disabled="disabled" />
+
+                    <button type="button"
+                        aria-label="Search"
+                        disabled="disabled">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </div>
+
+                <a href="~/Pages/Account/Login.aspx"
+                    runat="server"
+                    class="nx-btn nx-btn-saffron nx-login">
+
+                    <i class="fa-solid fa-user"></i>
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav class="nx-navbar" aria-label="Main navigation">
+
+        <div class="nx-container">
+
+            <button type="button"
+                class="nx-mobile-toggle"
+                aria-expanded="false"
+                aria-controls="nxMenu"
+                onclick="toggleMenu(this)">
+
+                <i class="fa-solid fa-bars"></i>
+                Menu
+
+            </button>
+
+            <ul class="nx-nav-menu" id="nxMenu">
+
+                <li>
+                    <a href="~/Default.aspx" runat="server">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+                </li>
+
+                <li class="nx-dropdown">
+
+                    <button type="button"
+                        class="nx-nav-link"
+                        aria-expanded="false"
+                        onclick="toggleDropdown(this)">
+
+                        About NirmaanX
+                        <i class="fa-solid fa-angle-down"></i>
+
+                    </button>
+
+                    <ul class="nx-dropdown-menu">
+                        <li>
+                            <a href="~/About.aspx" runat="server">
+                                About Us
+                            </a>
+                        </li>
+                        <li><span>Vision &amp; Mission</span></li>
+                        <li><span>How It Works</span></li>
+                    </ul>
+
+                </li>
+
+                <li class="nx-dropdown">
+
+                    <button type="button"
+                        class="nx-nav-link"
+                        aria-expanded="false"
+                        onclick="toggleDropdown(this)">
+
+                        School Services
+                        <i class="fa-solid fa-angle-down"></i>
+
+                    </button>
+
+                    <ul class="nx-dropdown-menu">
+                        <li><span>School Registration</span></li>
+                        <li><span>Find a School</span></li>
+                        <li><span>Submit Requirement</span></li>
+                        <li><span>Track Requirement</span></li>
+                        <li><span>Facility Assessment</span></li>
+                    </ul>
+
+                </li>
+
+                <li class="nx-dropdown">
+
+                    <button type="button"
+                        class="nx-nav-link"
+                        aria-expanded="false"
+                        onclick="toggleDropdown(this)">
+
+                        Resources
+                        <i class="fa-solid fa-angle-down"></i>
+
+                    </button>
+
+                    <ul class="nx-dropdown-menu">
+                        <li><span>Notices &amp; Updates</span></li>
+                        <li><span>User Manuals</span></li>
+                        <li><span>Guidelines</span></li>
+                        <li><span>Reports</span></li>
+                    </ul>
+
+                </li>
+
+                <li>
+                    <span class="nx-nav-link">Support a School</span>
+                </li>
+
+                <li>
+                    <a href="~/Contact.aspx" runat="server">
+                        Contact Us
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <!-- DYNAMIC PAGE CONTENT -->
+
+    <main id="mainContent" tabindex="-1">
+
+        <asp:ContentPlaceHolder
+            ID="MainContent"
+            runat="server" />
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="nx-footer">
+
+        <div class="nx-container nx-footer-grid">
+
+            <div class="nx-footer-brand">
+
+                <img src="~/Assets/Images/Logo/logo-white.png"
+                    runat="server"
+                    alt="NirmaanX" />
+
+                <p>School Infrastructure Support Platform</p>
+
+            </div>
+
+            <div class="nx-footer-column">
+
+                <h4>Quick Links</h4>
+
+                <a href="~/Default.aspx" runat="server">Home</a>
+                <a href="~/About.aspx" runat="server">About NirmaanX</a>
+                <span>School Services</span>
+                <span>Resources</span>
+                <span>Support a School</span>
+
+            </div>
+
+            <div class="nx-footer-column">
+
+                <h4>Help &amp; Support</h4>
+
+                <a href="~/Contact.aspx" runat="server">
+                    <i class="fa-solid fa-headset"></i>
+                    Contact Us
+                </a>
+
+                <span>
+                    <i class="fa-solid fa-book"></i>
+                    User Manuals
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-circle-question"></i>
+                    Frequently Asked Questions
+                </span>
+
+            </div>
+
+            <div class="nx-footer-column">
+
+                <h4>About the Platform</h4>
+
+                <p>
+                    An independent academic project for
+                    government school infrastructure management.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="nx-footer-bottom">
+
+            <div class="nx-container nx-footer-bottom-inner">
+
+                <div class="nx-footer-legal">
+                    <span>Privacy Policy</span>
+                    <span>Terms of Use</span>
+                    <span>Accessibility</span>
+                    <span>Sitemap</span>
+                </div>
+
+                <div>
+                    &copy; <%: DateTime.Now.Year %>
+                    NirmaanX. All Rights Reserved.
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</form>
+
+<script>
+
+    let nxFontSize = 16;
+
+    function changeFont(value) {
+
+        if (value === 0) {
+            nxFontSize = 16;
+        } else {
+            nxFontSize += value;
+        }
+
+        nxFontSize = Math.max(14, Math.min(20, nxFontSize));
+
+        document.documentElement.style.fontSize =
+            nxFontSize + "px";
+    }
+
+    function toggleContrast() {
+        document.body.classList.toggle("nx-high-contrast");
+    }
+
+    function toggleMenu(button) {
+
+        const menu = document.getElementById("nxMenu");
+        const opened = menu.classList.toggle("nx-menu-open");
+
+        button.setAttribute("aria-expanded", opened);
+    }
+
+    function toggleDropdown(button) {
+
+        const parent = button.closest(".nx-dropdown");
+        const opened = parent.classList.contains("nx-open");
+
+        document.querySelectorAll(".nx-dropdown").forEach(function (item) {
+
+            item.classList.remove("nx-open");
+
+            item.querySelector("button")
+                .setAttribute("aria-expanded", "false");
+        });
+
+        if (!opened) {
+
+            parent.classList.add("nx-open");
+            button.setAttribute("aria-expanded", "true");
+        }
+    }
+
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".nx-dropdown")) {
+
+            document.querySelectorAll(".nx-dropdown").forEach(function (item) {
+
+                item.classList.remove("nx-open");
+
+                item.querySelector("button")
+                    .setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+
+</script>
+
 </body>
 </html>

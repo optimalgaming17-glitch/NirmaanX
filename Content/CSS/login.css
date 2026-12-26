@@ -1,0 +1,325 @@
+﻿body {
+}
+
+/* =====================================
+   NIRMAANX LOGIN PAGE
+   ===================================== */
+
+.nx-login-page {
+    background: #fcfbf9;
+    padding: 24px 20px 55px;
+    color: #0d2942;
+}
+
+    .nx-login-page * {
+        box-sizing: border-box;
+    }
+
+.nx-login-container {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* Breadcrumb */
+
+.nx-login-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    color: #64748b;
+}
+
+    .nx-login-breadcrumb a {
+        color: #0d2942;
+        text-decoration: none;
+    }
+
+/* Main Card */
+
+.nx-login-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border: 1px solid #dedede;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(13, 41, 66, 0.08);
+}
+
+/* Left Section */
+
+.nx-login-left {
+    background: #0d2942;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+.nx-login-image {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    display: block;
+}
+
+.nx-login-information {
+    padding: 30px;
+}
+
+    .nx-login-information h2 {
+        color: #ffba39;
+        font-family: Georgia, serif;
+        font-size: 30px;
+        margin: 0 0 12px;
+    }
+
+    .nx-login-information p {
+        color: #e2e8f0;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .nx-login-information ul {
+        list-style: none;
+        padding: 0;
+        margin: 24px 0 0;
+    }
+
+    .nx-login-information li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 17px;
+        font-size: 14px;
+    }
+
+        .nx-login-information li i {
+            color: #ffba39;
+        }
+
+/* Right Section */
+
+.nx-login-right {
+    padding: 40px;
+    min-width: 0;
+}
+
+.nx-login-icon {
+    width: 55px;
+    height: 55px;
+    background: #fae9cc;
+    color: #0d2942;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.nx-login-right h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #0d2942;
+    margin: 0 0 10px;
+}
+
+.nx-login-subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* Input Fields */
+
+.nx-login-group {
+    margin-bottom: 22px;
+}
+
+    .nx-login-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+.nx-login-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0 14px;
+    min-height: 49px;
+    background: #ffffff;
+}
+
+    .nx-login-input > i {
+        color: #64748b;
+    }
+
+    .nx-login-input:focus-within {
+        border-color: #b87900;
+        box-shadow: 0 0 0 3px rgba(223, 144, 0, 0.15);
+    }
+
+.nx-login-control {
+    border: none !important;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 13px 0;
+    font-size: 15px;
+    color: #0d2942;
+}
+
+.nx-password-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #64748b;
+    padding: 8px;
+    font-size: 16px;
+}
+
+/* Login Button */
+
+.nx-login-button {
+    width: 100%;
+    background: #df9000;
+    border: none;
+    border-radius: 6px;
+    color: #081d30;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+    .nx-login-button:hover:not(:disabled) {
+        background: #c78000;
+    }
+
+    .nx-login-button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+/* Messages */
+
+.nx-login-message {
+    display: block;
+    padding: 12px;
+    background: #fff1f0;
+    color: #a61b1b;
+    border: 1px solid #f1b6b6;
+    border-radius: 5px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.nx-login-security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 16px;
+    line-height: 1.5;
+}
+
+/* Bottom Section */
+
+.nx-login-bottom {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 26px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+    .nx-login-bottom p {
+        margin-bottom: 8px;
+        color: #64748b;
+    }
+
+    .nx-login-bottom a {
+        color: #0d2942;
+        font-weight: 700;
+    }
+
+/* Keyboard Accessibility */
+
+.nx-login-page a:focus-visible,
+.nx-login-page button:focus-visible,
+.nx-login-button:focus-visible {
+    outline: 3px solid #b87900;
+    outline-offset: 3px;
+}
+
+/* High Contrast */
+
+.nx-high-contrast .nx-login-page,
+.nx-high-contrast .nx-login-page * {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+
+    .nx-login-card {
+        grid-template-columns: 1fr;
+    }
+
+    .nx-login-image {
+        height: 200px;
+    }
+
+    .nx-login-information {
+        padding: 24px;
+    }
+
+    .nx-login-right {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .nx-login-page {
+        padding: 15px 12px 30px;
+    }
+
+    .nx-login-right {
+        padding: 24px 18px;
+    }
+
+        .nx-login-right h1 {
+            font-size: 25px;
+        }
+
+    .nx-login-information h2 {
+        font-size: 24px;
+    }
+
+    .nx-login-image {
+        height: 160px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nx-login-button {
+        transition: none;
+    }
+}
