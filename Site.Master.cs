@@ -20,6 +20,20 @@ namespace NirmaanX.Web
             AdminWorkspace.Visible = loggedIn && SessionHelper.HasRole("Administrator");
             AuthorityWorkspace.Visible = loggedIn && SessionHelper.HasRole("Authority Representative");
             SupportWorkspace.Visible = loggedIn && SessionHelper.HasRole("Supporter");
+
+            // Public navigation must never send a signed-in user to a workspace
+            // that their current role is not allowed to open.
+            SchoolServiceLinks.Visible = !loggedIn || SchoolWorkspace.Visible;
+            SchoolAccountLink.Visible = loggedIn && !SchoolWorkspace.Visible;
+            bool mayOpenSupport = !loggedIn || AdminWorkspace.Visible || SupportWorkspace.Visible;
+            string supportUrl = mayOpenSupport
+                ? "~/Pages/AdminSupport/SupportCommitments.aspx"
+                : "~/Pages/Account/Login.aspx";
+            string supportText = mayOpenSupport ? "Support a School" : "Support (switch account)";
+            SupportNavigationLink.HRef = supportUrl;
+            SupportNavigationLink.InnerText = supportText;
+            SupportFooterLink.HRef = supportUrl;
+            SupportFooterLink.InnerText = supportText;
             base.OnPreRender(e);
         }
 

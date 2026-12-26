@@ -48,5 +48,9 @@ namespace NirmaanX.Web
         protected global::System.Web.UI.WebControls.PlaceHolder AdminWorkspace;
         protected global::System.Web.UI.WebControls.PlaceHolder AuthorityWorkspace;
         protected global::System.Web.UI.WebControls.PlaceHolder SupportWorkspace;
+        protected global::System.Web.UI.WebControls.PlaceHolder SchoolServiceLinks;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl SchoolAccountLink;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor SupportNavigationLink;
+        protected global::System.Web.UI.HtmlControls.HtmlAnchor SupportFooterLink;
     }
 }

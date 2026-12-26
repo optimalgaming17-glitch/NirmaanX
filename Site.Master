@@ -175,9 +175,14 @@
                     <ul class="nx-dropdown-menu">
                         <li><span>School Registration</span></li>
                         <li><span>Find a School</span></li>
-                        <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Submit Requirement</a></li>
-                        <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Track Requirement</a></li>
-                        <li><a href="~/Pages/Requirements/FacilityAssessment.aspx" runat="server">Facility Assessment</a></li>
+                        <asp:PlaceHolder ID="SchoolServiceLinks" runat="server">
+                            <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Submit Requirement</a></li>
+                            <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Track Requirement</a></li>
+                            <li><a href="~/Pages/Requirements/FacilityAssessment.aspx" runat="server">Facility Assessment</a></li>
+                        </asp:PlaceHolder>
+                        <li id="SchoolAccountLink" runat="server" visible="false">
+                            <a href="~/Pages/Account/Login.aspx" runat="server">Switch to school account</a>
+                        </li>
                     </ul>
 
                 </li>
@@ -204,7 +209,7 @@
                 </li>
 
                 <li>
-                    <a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
+                    <a id="SupportNavigationLink" href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
                 </li>
 
                 <li class="nx-dropdown" id="WorkspaceMenu" runat="server" visible="false">
@@ -286,7 +291,7 @@
                 <a href="~/About.aspx" runat="server">About NirmaanX</a>
                 <span>School Services</span>
                 <span>Resources</span>
-                <a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
+                <a id="SupportFooterLink" href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
 
             </div>
 
