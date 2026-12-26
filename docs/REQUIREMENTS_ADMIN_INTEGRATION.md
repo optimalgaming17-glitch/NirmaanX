@@ -12,3 +12,7 @@ The developer reported a successful combined Windows rebuild and created synthet
 
 ## Next team integration
 Integrate the lead's secure login/session/role redirects and shared navigation, then Friend 1 school management, notification and shared audit contracts, clarification resubmission, and run the remaining acceptance tests when the team is ready. Original upstream master and draft PR #3 remain unchanged.
+
+
+## Combined website navigation (lead-approved integration branch only)
+School Services now links Submit Requirement, Track Requirement, and Facility Assessment. Support a School opens the support workflow. After authenticated session creation, My Workspace shows links for School Representative, Verifier, Administrator, Authority Representative, and Supporter, appropriate to their roles. Header Login becomes Switch account. Underlying pages continue to enforce role and record authorization. Only Site.Master, its code-behind, and designer changed; Login.aspx.cs and core authentication intentionally remain owned by the lead. To update the existing local working copy, replace exactly these three master files and rebuild, preserving local Web.config and working login session code. The new navigation is source-reviewed, not Windows-runtime tested.

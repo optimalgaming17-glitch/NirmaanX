@@ -40,5 +40,12 @@ namespace NirmaanX.Web
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl WorkspaceMenu;
+        protected global::System.Web.UI.WebControls.Literal AccountActionLabel;
+        protected global::System.Web.UI.WebControls.PlaceHolder SchoolWorkspace;
+        protected global::System.Web.UI.WebControls.PlaceHolder VerifierWorkspace;
+        protected global::System.Web.UI.WebControls.PlaceHolder AdminWorkspace;
+        protected global::System.Web.UI.WebControls.PlaceHolder AuthorityWorkspace;
+        protected global::System.Web.UI.WebControls.PlaceHolder SupportWorkspace;
     }
 }

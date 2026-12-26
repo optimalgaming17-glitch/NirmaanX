@@ -99,7 +99,7 @@
                     class="nx-btn nx-btn-saffron nx-login">
 
                     <i class="fa-solid fa-user"></i>
-                    Login
+                    <asp:Literal ID="AccountActionLabel" runat="server" Text="Login" />
 
                 </a>
 
@@ -174,9 +174,9 @@
                     <ul class="nx-dropdown-menu">
                         <li><span>School Registration</span></li>
                         <li><span>Find a School</span></li>
-                        <li><span>Submit Requirement</span></li>
-                        <li><span>Track Requirement</span></li>
-                        <li><span>Facility Assessment</span></li>
+                        <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Submit Requirement</a></li>
+                        <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">Track Requirement</a></li>
+                        <li><a href="~/Pages/Requirements/FacilityAssessment.aspx" runat="server">Facility Assessment</a></li>
                     </ul>
 
                 </li>
@@ -203,8 +203,40 @@
                 </li>
 
                 <li>
-                    <span class="nx-nav-link">Support a School</span>
+                    <a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
                 </li>
+
+                <li class="nx-dropdown" id="WorkspaceMenu" runat="server" visible="false">
+                    <button type="button" class="nx-nav-link" aria-expanded="false" onclick="toggleDropdown(this)">
+                        My Workspace <i class="fa-solid fa-angle-down"></i>
+                    </button>
+                    <ul class="nx-dropdown-menu">
+                    <asp:PlaceHolder ID="SchoolWorkspace" runat="server" Visible="false">
+<li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">My Requirements</a></li>
+<li><a href="~/Pages/Requirements/FacilityAssessment.aspx" runat="server">Facility Assessment</a></li>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="VerifierWorkspace" runat="server" Visible="false">
+<li><a href="~/Pages/AdminSupport/VerificationQueue.aspx" runat="server">Verification Queue</a></li>
+<li><a href="~/Pages/AdminSupport/PriorityAssessment.aspx" runat="server">Priority Assessment</a></li>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="AdminWorkspace" runat="server" Visible="false">
+<li><a href="~/Pages/AdminSupport/AuthorityAssignments.aspx" runat="server">Authority Mapping &amp; Assignments</a></li>
+<li><a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support Approvals</a></li>
+<li><a href="~/Pages/AdminSupport/ImplementationProgress.aspx" runat="server">Activities &amp; Progress</a></li>
+<li><a href="~/Pages/AdminSupport/ImpactRecords.aspx" runat="server">Impact &amp; Closure</a></li>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="AuthorityWorkspace" runat="server" Visible="false">
+<li><a href="~/Pages/AdminSupport/AuthorityAssignments.aspx" runat="server">My Assignments</a></li>
+<li><a href="~/Pages/AdminSupport/ImplementationProgress.aspx" runat="server">Activities &amp; Progress</a></li>
+<li><a href="~/Pages/AdminSupport/ImpactRecords.aspx" runat="server">Impact Records</a></li>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="SupportWorkspace" runat="server" Visible="false">
+<li><a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">My Support Commitments</a></li>
+                    </asp:PlaceHolder>
+                    <li><a href="~/Pages/Account/Login.aspx" runat="server">Switch account</a></li>
+                    </ul>
+                </li>
+
 
                 <li>
                     <a href="~/Contact.aspx" runat="server">
@@ -252,7 +284,7 @@
                 <a href="~/About.aspx" runat="server">About NirmaanX</a>
                 <span>School Services</span>
                 <span>Resources</span>
-                <span>Support a School</span>
+                <a href="~/Pages/AdminSupport/SupportCommitments.aspx" runat="server">Support a School</a>
 
             </div>
 
