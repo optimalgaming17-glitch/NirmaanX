@@ -1,0 +1,14 @@
+# NirmaanX — Developer 3 + Developer 4 integration (fork only)
+
+This branch combines the exact Developer 3 requirements branch (80ed47c778e4cefec1291a03d354f660c733e3f3) and Developer 4 verification/support branch (3baa7377f4bb46970acaf1557f0c5a5b474ed465). Both histories are preserved. The project file contains both sets of approved registrations.
+
+- Requirements, facility assessments and submitted evidence use one shared NirmaanXDB database and RequirementID.
+- Developer 3: Draft to Submitted. Developer 4: Submitted to UnderReview, Verified, Prioritized, Assigned, InProgress, Completed, Closed. Additional rejection, clarification and cancellation paths are in module handoffs.
+- No database schema edits. No shared authentication, Web.config, Site.Master, or another team's module changes. Machine-specific local setup must remain local. Core authentication and shared menu integration are Harsh's separate work.
+- Verification and support views use the common approved session helper and active database roles. Assignment and progress scope requires an explicitly assigned active authority representative.
+
+## Local evidence / testing status
+The developer reported a successful combined Windows rebuild and created synthetic local test roles. Screenshots confirmed an approved synthetic school, requirement #2 (Hostel) submitted through Developer 3, visible on the verification page with evidence, UnderReview, priority 80/Critical with Prioritized status, two support proposals saved, mapping activation audit entries and Assignment #1 to Test Authority with Assigned status. The user asked to stop further testing. Authority acceptance/start, full support fulfillment, progress/impact/closure, and negative security tests are **not verified**. Do not treat this as a release certification.
+
+## Next team integration
+Integrate the lead's secure login/session/role redirects and shared navigation, then Friend 1 school management, notification and shared audit contracts, clarification resubmission, and run the remaining acceptance tests when the team is ready. Original upstream master and draft PR #3 remain unchanged.
