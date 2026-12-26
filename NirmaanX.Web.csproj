@@ -294,6 +294,26 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Models\VerificationSupportModels.cs" />
+    <Compile Include="DAL\VerificationSupportDAL.cs" />
+    <Compile Include="BLL\VerificationSupportBLL.cs" />
+    <Compile Include="Pages\AdminSupport\VerificationModulePage.cs" />
+    <Compile Include="Pages\AdminSupport\VerificationQueue.aspx.cs">
+      <DependentUpon>VerificationQueue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\VerificationDetails.aspx.cs">
+      <DependentUpon>VerificationDetails.aspx</DependentUpon>
+    </Compile>
+    <Content Include="Pages\AdminSupport\VerificationQueue.aspx" />
+    <Content Include="Pages\AdminSupport\VerificationDetails.aspx" />
+    <Compile Include="Pages\AdminSupport\VerificationQueue.aspx.designer.cs">
+      <DependentUpon>VerificationQueue.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AdminSupport\VerificationDetails.aspx.designer.cs">
+      <DependentUpon>VerificationDetails.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Assets\Icons\" />
     <Folder Include="Pages\Admin\" />
