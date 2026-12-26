@@ -102,6 +102,7 @@
                     <asp:Literal ID="AccountActionLabel" runat="server" Text="Login" />
 
                 </a>
+                <asp:LinkButton ID="LogoutButton" runat="server" CausesValidation="false" Visible="false" OnClick="Logout_Click" CssClass="nx-btn nx-login" style="background:#0D2942;color:#fff;text-decoration:none;white-space:nowrap"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</asp:LinkButton>
 
             </div>
 

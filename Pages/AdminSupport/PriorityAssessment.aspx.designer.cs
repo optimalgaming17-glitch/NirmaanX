@@ -7,6 +7,8 @@ namespace NirmaanX.Web.Pages.AdminSupport
         protected global::System.Web.UI.WebControls.Button btnReload;
         protected global::System.Web.UI.WebControls.Panel pnlWorkflow;
         protected global::System.Web.UI.WebControls.Label lblStatus;
+        protected global::System.Web.UI.WebControls.Label lblNext;
+        protected global::System.Web.UI.WebControls.Panel pnlPriorityInput;
         protected global::System.Web.UI.WebControls.TextBox txtSeverity;
         protected global::System.Web.UI.WebControls.TextBox txtUrgency;
         protected global::System.Web.UI.WebControls.TextBox txtSafety;

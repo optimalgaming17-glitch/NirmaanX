@@ -55,6 +55,7 @@ namespace NirmaanX.Web.Pages.AdminSupport
         private void Fail(Exception ex)
         {
             if(ex is VerificationValidationException)Notice(ex.Message,false);
+            else if(ex is System.Data.SqlClient.SqlException && (((System.Data.SqlClient.SqlException)ex).Number==2601 || ((System.Data.SqlClient.SqlException)ex).Number==2627))Notice("This record already exists. Refresh and choose the existing record.",false);
             else if(ex is InvalidOperationException)Notice("Action is not allowed for the current record or its status. Refresh and check the workflow.",false);
             else{System.Diagnostics.Trace.TraceError("Workflow action failed: {0}",ex.GetType().Name);Notice("Unable to complete action. Please check inputs and try again.",false);}
         }
@@ -68,11 +69,12 @@ namespace NirmaanX.Web.Pages.AdminSupport
             var list=Get<DropDownList>("ddlRequirement");list.Items.Clear();list.Items.Add(new ListItem("Select a requirement",""));
             foreach(var x in service.GetRequirements(Actor,role,Stage))list.Items.Add(new ListItem(x.Caption,x.RequirementID.ToString()));
             if(list.Items.FindByValue(selected.ToString())!=null)list.SelectedValue=selected.ToString();
+            else if(list.Items.Count==2)list.SelectedIndex=1;
         }
         private void BindGrid(string id,DataTable rows){var grid=Get<GridView>(id);if(grid!=null){grid.DataSource=rows;grid.DataBind();}}
         private void BindOptions(string id,DataTable rows,string label)
         {
-            var list=Get<DropDownList>(id);if(list==null)return;list.Items.Clear();list.Items.Add(new ListItem("Select record","0"));
+            var list=Get<DropDownList>(id);if(list==null)return;string selected=list.SelectedValue;list.Items.Clear();list.Items.Add(new ListItem(id=="ddlRecord"&&Stage=="Impact"?"Whole requirement (optional)":"Select record","0"));
             if(!rows.Columns.Contains("RecordID"))return;
             foreach(DataRow row in rows.Rows)
             {
@@ -81,25 +83,65 @@ namespace NirmaanX.Web.Pages.AdminSupport
                 string state=rows.Columns.Contains("IsActive")?((bool)row["IsActive"]?" — Active":" — Inactive"):"";
                 list.Items.Add(new ListItem("#"+key+" "+caption+state,key));
             }
+            if(!string.IsNullOrEmpty(selected)&&selected!="0"&&list.Items.FindByValue(selected)!=null)list.SelectedValue=selected;
+            else if(list.Items.Count==2&&!(Stage=="Impact"&&id=="ddlRecord"))list.SelectedIndex=1;
         }
         private void Visible(string id,bool show){var b=Get<Button>(id);if(b!=null)b.Visible=show;}
-        private void SetActions(string status)
+        private void PanelVisible(string id,bool show){var panel=Get<Panel>(id);if(panel!=null)panel.Visible=show;}
+        private static DataRow SelectedRow(DataTable table,int id)
         {
-            bool admin=role=="Administrator",authority=role=="Authority Representative",supporter=role=="Supporter";
-            bool open= status=="Verified"||status=="Prioritized"||status=="Assigned"||status=="InProgress";
+            if(id<=0||!table.Columns.Contains("RecordID"))return null;
+            foreach(DataRow row in table.Rows)if(Convert.ToInt32(row["RecordID"])==id)return row;
+            return null;
+        }
+        private static string State(DataRow row,string name){return row==null||!row.Table.Columns.Contains(name)?"":Convert.ToString(row[name]);}
+        private void SetActions(WorkflowSnapshot snap)
+        {
+            string status=snap.Status;bool admin=role=="Administrator",authority=role=="Authority Representative",supporter=role=="Supporter";
+            bool open=status=="Verified"||status=="Prioritized"||status=="Assigned"||status=="InProgress";
+            bool working=status=="InProgress",prioritized=status=="Prioritized",assigned=status=="Assigned",completed=status=="Completed";
+            var selected=SelectedRow(snap.Records,SelectID("ddlRecord"));
+            var mapping=SelectedRow(snap.Secondary,SelectID("ddlMapping"));
+            string assignment=State(selected,"AssignmentStatus"),support=State(selected,"CommitmentStatus"),activity=State(selected,"ActivityStatus");
+            bool mappingActive=mapping!=null&&mapping.Table.Columns.Contains("IsActive")&&(bool)mapping["IsActive"];
+            PanelVisible("pnlPriorityInput",status=="Verified");
+            PanelVisible("pnlAdminMapping",admin&&open);PanelVisible("pnlMappingsGrid",admin);
+            PanelVisible("pnlAuthorityTarget",admin&&prioritized);PanelVisible("pnlSelectAssignment",!admin||!prioritized);
+            PanelVisible("pnlSupportType",supporter&&open);PanelVisible("pnlSupportDescription",supporter&&open);
+            PanelVisible("pnlActivityInput",working);PanelVisible("pnlProgressInput",working&&snap.Records.Rows.Count>0);
+            PanelVisible("pnlImpactActivity",completed);PanelVisible("pnlImpactBeneficiaries",completed);PanelVisible("pnlImpactDescription",completed);PanelVisible("pnlImpactDate",completed);
             Visible("btnAssess",role=="Verifier"&&status=="Verified");
-            Visible("btnMap",admin&&(status=="Prioritized"||status=="Assigned"||status=="InProgress"));
-            Visible("btnToggleMap",admin&&(status=="Prioritized"||status=="Assigned"||status=="InProgress"));
-            Visible("btnAssign",admin&&status=="Prioritized");
-            Visible("btnAccept",Stage=="Authority"?authority&&status=="Assigned":admin&&open);
-            Visible("btnReject",admin&&open);
-            Visible("btnStart",Stage=="Authority"?authority&&status=="Assigned":supporter&&open);
-            Visible("btnFinish",authority&&status=="InProgress");
-            Visible("btnCancel",Stage=="Authority"?admin&&status=="Assigned":Stage=="Support"?open&&(admin||supporter):admin&&status=="InProgress");
-            Visible("btnPropose",supporter&&open);Visible("btnFulfill",supporter&&open);
-            Visible("btnCreateActivity",(admin||authority)&&status=="InProgress");
-            Visible("btnProgress",(admin||authority)&&status=="InProgress");Visible("btnHold",(admin||authority)&&status=="InProgress");Visible("btnResume",(admin||authority)&&status=="InProgress");
-            Visible("btnComplete",admin&&status=="InProgress");Visible("btnRecordImpact",(admin||authority)&&status=="Completed");Visible("btnClose",admin&&status=="Completed");
+            Visible("btnMap",admin&&open);Visible("btnToggleMap",admin&&open&&mapping!=null);
+            var toggle=Get<Button>("btnToggleMap");if(toggle!=null)toggle.Text=mappingActive?"Deactivate mapping":"Activate mapping";
+            Visible("btnAssign",admin&&prioritized&&mappingActive&&SelectID("ddlTarget")>0);
+            Visible("btnAccept",Stage=="Authority"?authority&&assigned&&assignment=="Assigned":admin&&open&&support=="Proposed");
+            Visible("btnReject",admin&&open&&support=="Proposed");
+            Visible("btnStart",Stage=="Authority"?authority&&assigned&&assignment=="Accepted":supporter&&open&&support=="Accepted");
+            Visible("btnFinish",authority&&working&&assignment=="InProgress");
+            Visible("btnCancel",Stage=="Authority"?admin&&assigned&&(assignment=="Assigned"||assignment=="Accepted"):Stage=="Support"?open&&(admin||supporter)&&(support=="Proposed"||support=="Accepted"||support=="InProgress"):admin&&working&&(activity=="Planned"||activity=="InProgress"||activity=="OnHold"));
+            Visible("btnPropose",supporter&&open);Visible("btnFulfill",supporter&&open&&support=="InProgress");
+            Visible("btnCreateActivity",(admin||authority)&&working);
+            Visible("btnProgress",(admin||authority)&&working&&(activity=="Planned"||activity=="InProgress"));
+            Visible("btnHold",(admin||authority)&&working&&activity=="InProgress");Visible("btnResume",(admin||authority)&&working&&activity=="OnHold");
+            Visible("btnComplete",admin&&working);Visible("btnRecordImpact",(admin||authority)&&completed);
+            Visible("btnClose",admin&&completed&&snap.Records.Rows.Count>0);
+            string next;
+            switch(Stage)
+            {
+                case "Priority":next=status=="Verified"?"Enter five scores and save the priority assessment.":"Priority saved. An administrator can assign this requirement from the Authority desk.";break;
+                case "Authority":
+                    if(admin&&prioritized)next="Choose an active mapping and an authority representative; assign. Create a mapping first if none exists.";
+                    else if(admin&&assigned)next="Assigned. Switch to the assigned authority representative to accept it.";
+                    else if(authority&&assigned)next=assignment=="Accepted"?"Assignment accepted. Start implementation to unlock Progress.":"Select your assignment and accept it.";
+                    else if(authority&&working)next="Implementation started. Open Progress, complete all activities, then return to complete this assignment.";
+                    else next="Review assignment records below.";break;
+                case "Support":
+                    if(admin)next="Select an existing proposal to accept or reject.";
+                    else next=support=="Accepted"?"Start accepted support.":support=="InProgress"?"Mark support fulfilled when delivered.":"Propose new support or choose your existing commitment.";break;
+                case "Progress":next=assigned?"Start the assignment on the Authority page first.":working?"Create an activity, select it, and record progress from 0 to 100%.":"Review the completed activities and evidence.";break;
+                default:next=working?"Complete assignments and activities before marking the requirement completed.":completed?"Record the impact and then an administrator can close the requirement.":"Review the final impact records.";break;
+            }
+            Get<Label>("lblNext").Text=Server.HtmlEncode(next);
         }
         private void Refresh()
         {
@@ -113,9 +155,10 @@ namespace NirmaanX.Web.Pages.AdminSupport
             if(Stage=="Support")BindOptions("ddlRecord",snap.Records,"SupportType");
             if(Stage=="Progress"){BindOptions("ddlRecord",snap.Records,"ActivityTitle");BindOptions("ddlUpdate",snap.Secondary,"ActivityTitle");}
             if(Stage=="Impact")BindOptions("ddlRecord",snap.Secondary,"Caption");
-            SetActions(snap.Status);
+            SetActions(snap);
         }
         protected void RequirementChanged(object sender,EventArgs e){if(!Guard())return;try{Refresh();}catch(Exception ex){Get<Panel>("pnlWorkflow").Visible=false;Fail(ex);}}
+        protected void RecordChanged(object sender,EventArgs e){if(!Guard())return;try{Refresh();}catch(Exception ex){Fail(ex);}}
         protected void Reload(object sender,EventArgs e){if(!Guard())return;try{BindRequirements(SelectID("ddlRequirement"));Refresh();}catch(Exception ex){Fail(ex);}}
         protected void RunAction(object sender,EventArgs e)
         {
@@ -126,12 +169,21 @@ namespace NirmaanX.Web.Pages.AdminSupport
                 var x=new WorkflowInput{RequirementID=BoundID,Version=Version,RecordID=SelectID("ddlRecord"),MappingID=SelectID("ddlMapping"),
                     TargetID=SelectID("ddlTarget"),Severity=Number("txtSeverity"),Urgency=Number("txtUrgency"),Safety=Number("txtSafety"),
                     Beneficiaries=Number("txtBeneficiaries"),Facility=Number("txtFacility"),Percent=Number("txtPercent"),Title=Text("txtTitle"),
-                    Description=Text("txtDescription"),Remarks=Text("txtRemarks"),Type=SelectText("ddlType"),Department=Text("txtDepartment"),
+                    Description=b.CommandArgument=="CreateActivity"?Text("txtActivityDescription"):Text("txtDescription"),Remarks=Text("txtRemarks"),Type=SelectText("ddlType"),Department=Text("txtDepartment"),
                     Authority=Text("txtAuthority"),Contact=Text("txtContact"),Start=Date("txtStart"),End=Date("txtEnd")};
                 var upload=Get<FileUpload>("fileEvidence");
                 if(!service.Execute(Actor,role,Stage,b.CommandArgument,x,upload==null?null:upload.PostedFile,Server.MapPath("~/App_Data/ProgressEvidence")))
                 {Notice("Record changed or access no longer permitted. Refresh.",false);return;}
-                BindRequirements(x.RequirementID);Refresh();Notice("Workflow action saved successfully.",true);
+                try
+                {
+                    BindRequirements(x.RequirementID);Refresh();
+                    Notice("Workflow action saved successfully.",true);
+                }
+                catch(Exception refreshError)
+                {
+                    System.Diagnostics.Trace.TraceError("Workflow saved; display refresh failed: {0}",refreshError.GetType().Name);
+                    Notice("Action saved. Click Refresh to load the latest record.",true);
+                }
             }
             catch(Exception ex){Fail(ex);}
         }

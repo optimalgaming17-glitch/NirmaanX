@@ -7,7 +7,10 @@ namespace NirmaanX.Web.Pages.AdminSupport
         protected global::System.Web.UI.WebControls.Button btnReload;
         protected global::System.Web.UI.WebControls.Panel pnlWorkflow;
         protected global::System.Web.UI.WebControls.Label lblStatus;
+        protected global::System.Web.UI.WebControls.Label lblNext;
+        protected global::System.Web.UI.WebControls.Panel pnlSupportType;
         protected global::System.Web.UI.WebControls.DropDownList ddlType;
+        protected global::System.Web.UI.WebControls.Panel pnlSupportDescription;
         protected global::System.Web.UI.WebControls.TextBox txtDescription;
         protected global::System.Web.UI.WebControls.DropDownList ddlRecord;
         protected global::System.Web.UI.WebControls.TextBox txtRemarks;

@@ -33,7 +33,7 @@
 @media(max-width:620px){.nx-v .nx-hero{padding:24px}.nx-v .nx-card{padding:16px}.nx-v .nx-wrap{padding:0 13px}}
 </style></asp:Content>
 <asp:Content ID="VerificationMain" ContentPlaceHolderID="MainContent" runat="server">
-<section class="nx-v"><div class="nx-wrap"><header class="nx-hero"><img src='<%= ResolveUrl("~/Assets/Images/Banners/banner-03.jpg") %>' alt="" /><span class="nx-label">Verification &amp; Support · NirmaanX</span><h1>Requirement review</h1><p>Inspect the submitted information and evidence before making a decision.</p></header><a href="VerificationQueue.aspx" class="nx-btn">← Verification queue</a>
+<section class="nx-v"><div class="nx-wrap"><header class="nx-hero"><img src='<%= ResolveUrl("~/Assets/Images/Banners/banner-03.jpg") %>' alt="" /><span class="nx-label">Verification &amp; Support &#183; NirmaanX</span><h1>Requirement review</h1><p>Inspect the submitted information and evidence before making a decision.</p></header><div class="nx-actions"><a href="../Workspace/WorkflowDashboard.aspx" class="nx-btn">Dashboard</a><a href="VerificationQueue.aspx" class="nx-btn">Verification queue</a></div>
 <asp:Label ID="lblMessage" runat="server" Visible="false" role="alert"/>
 <asp:Panel ID="panelRecord" runat="server" Visible="false">
 <div class="nx-card" style="margin-top:18px"><h2><asp:Label ID="lblTitle" runat="server" /></h2><p><asp:Label ID="lblSchool" runat="server" /></p>

@@ -24,3 +24,11 @@ An integration-specific protected Pages/Workspace/WorkflowDashboard.aspx links a
 
 ## Automatic dashboard routing (lead approved)
 Successful AuthBLL authentication now clears prior account session values, sets the existing SessionHelper user session, and redirects to the role-aware WorkflowDashboard. This is an integration-branch-only login change, consistent with the developer's existing local demo login. No credential checks removed, no passwords/hashes exposed, and no Web.config changes. Production-grade session ID rotation and secure logout remain lead-owned integration gates; preserve or reconcile the core team's later login improvements before merging upstream. No new runtime verification performed.
+
+
+## Final usability and logout polish (requested by Harsh)
+- Role dashboard cards use the existing school image assets, direct shortcuts, and a workflow journey.
+- Requirements pages have dashboard shortcuts, single-school auto-select, and clearer draft/submit guidance.
+- Developer 4 pages display explicit next-action hints, retain selected records after refresh, auto-select unambiguous required choices, hide irrelevant controls and show only actions for the current record status and role. Role-specific internal navigation avoids sending users to another role's page. Duplicate mapping errors are clearer; successful writes remain acknowledged if display refresh fails. SQL business rules remain unchanged.
+- Master Logout clears and abandons local ASP.NET session and expires session cookie, prevents caching and returns to Login. Login routing remains role-dashboard integration-only. Production secure login/session rotation integration and end-to-end negative tests remain pending.
+- Combined source is ready for local rebuild/visual check. No DDL changes or machine configuration changes. User chose to defer remaining workflow tests; do not present source readiness as runtime certification.

@@ -42,6 +42,7 @@ namespace NirmaanX.Web
         protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl WorkspaceMenu;
         protected global::System.Web.UI.WebControls.Literal AccountActionLabel;
+        protected global::System.Web.UI.WebControls.LinkButton LogoutButton;
         protected global::System.Web.UI.WebControls.PlaceHolder SchoolWorkspace;
         protected global::System.Web.UI.WebControls.PlaceHolder VerifierWorkspace;
         protected global::System.Web.UI.WebControls.PlaceHolder AdminWorkspace;

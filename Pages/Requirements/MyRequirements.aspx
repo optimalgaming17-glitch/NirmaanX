@@ -67,7 +67,7 @@
 </asp:Content>
 <asp:Content ID="RequirementsMain" ContentPlaceHolderID="MainContent" runat="server">
 <section class="nx-req"><div class="nx-wrap">
-<nav aria-label="Requirements navigation" class="nx-mode">
+<nav aria-label="Requirements navigation" class="nx-mode"><a href="../Workspace/WorkflowDashboard.aspx"><span class="nx-icon">00</span> Dashboard</a>
 <a href='<%= ResolveUrl("~/Pages/Requirements/MyRequirements.aspx") %>' aria-current="page"><span class="nx-icon" aria-hidden="true">01</span> My Requirements</a>
 <a href='<%= ResolveUrl("~/Pages/Requirements/FacilityAssessment.aspx") %>'><span class="nx-icon" aria-hidden="true">02</span> Facility Assessments</a>
 </nav>

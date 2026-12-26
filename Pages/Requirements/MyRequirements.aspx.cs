@@ -11,7 +11,7 @@ namespace NirmaanX.Web.Pages.Requirements
             if(!Guard())return;
             try{if(IsPostBack&&Selected(ddlSchool)>0&&!Service.CanRead(Actor,Selected(ddlSchool))){SuppressPageRender=true;Response.StatusCode=403;return;}}
             catch(Exception ex){SuppressPageRender=true;Response.StatusCode=500;System.Diagnostics.Trace.TraceError("Requirements access check failed: {0}",ex.GetType().Name);return;}
-            if(!IsPostBack)try{FillSchools(ddlSchool,false);Refresh();}catch(Exception ex){Failure(lblMessage,ex);}
+            if(!IsPostBack)try{FillSchools(ddlSchool,false);if(ddlSchool.Items.Count==2)ddlSchool.SelectedIndex=1;Refresh();}catch(Exception ex){Failure(lblMessage,ex);}
         }
         protected void SchoolChanged(object sender,EventArgs e)
         {if(!Guard()||SuppressPageRender)return;try{Refresh();}catch(Exception ex){Failure(lblMessage,ex);}}
