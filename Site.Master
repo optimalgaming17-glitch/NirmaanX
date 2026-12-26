@@ -218,6 +218,7 @@
                     </button>
                     <ul class="nx-dropdown-menu">
                     <li><a href="~/Pages/Workspace/WorkflowDashboard.aspx" runat="server">Workflow Dashboard</a></li>
+                    <li><a href="~/Pages/Workspace/DecisionInsights.aspx" runat="server">Decision Insights</a></li>
                     <asp:PlaceHolder ID="SchoolWorkspace" runat="server" Visible="false">
 <li><a href="~/Pages/Requirements/MyRequirements.aspx" runat="server">My Requirements</a></li>
 <li><a href="~/Pages/Requirements/FacilityAssessment.aspx" runat="server">Facility Assessment</a></li>

@@ -444,4 +444,13 @@
     <Compile Include="Pages\Workspace\WorkflowDashboard.aspx.cs"><DependentUpon>WorkflowDashboard.aspx</DependentUpon></Compile>
     <Compile Include="Pages\Workspace\WorkflowDashboard.aspx.designer.cs"><DependentUpon>WorkflowDashboard.aspx</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="Pages\Workspace\DecisionInsights.aspx" />
+    <Compile Include="Pages\Workspace\DecisionInsights.aspx.cs"><DependentUpon>DecisionInsights.aspx</DependentUpon></Compile>
+    <Compile Include="Pages\Workspace\DecisionInsights.aspx.designer.cs"><DependentUpon>DecisionInsights.aspx</DependentUpon></Compile>
+    <Compile Include="Models\DecisionInsightRow.cs" />
+    <Compile Include="DAL\DecisionInsightsDAL.cs" />
+    <Compile Include="BLL\DecisionInsightsBLL.cs" />
+    <Content Include="docs\08_DECISION_INSIGHTS_HANDOFF.md" />
+  </ItemGroup>
 </Project>
