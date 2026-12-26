@@ -180,6 +180,15 @@
     <Content Include="Content\bootstrap-grid.rtl.css.map" />
     <Content Include="Content\bootstrap-grid.min.css.map" />
     <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="docs\00_MASTER_PROJECT_CONTEXT.md" />
+    <Content Include="docs\01_DATABASE_SCHEMA.md" />
+    <Content Include="docs\02_MODULE_OWNERSHIP.md" />
+    <Content Include="docs\03_CODING_STANDARDS.md" />
+    <Content Include="docs\04_PROJECT_STATUS.md" />
+    <Content Include="docs\05_GIT_WORKFLOW.md" />
+    <Content Include="docs\06_ARCHITECTURE_DECISIONS.md" />
+    <Content Include="docs\07_INTEGRATION_GUIDE.md" />
+    <Content Include="docs\ZIP_SNAPSHOT_MANIFEST.md" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
@@ -242,6 +251,9 @@
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ProtectedPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Helpers\SessionHelper.cs" />
     <Compile Include="Helpers\PasswordHelper.cs" />
