@@ -57,13 +57,13 @@ namespace NirmaanX.Web.Pages.Account
                     return;
                 }
 
-                // Credential verification successful.
-                // Authentication session and protected
-                // dashboard access will be added next.
-
-                ShowMessage(
-                    "Credentials verified successfully.",
-                    true);
+                // Integration-only login handoff: retain AuthBLL credential checks and
+                // use the existing session contract. Core team owns release session rotation.
+                Session.Clear();
+                NirmaanX.Web.Helpers.SessionHelper.SetUserSession(user);
+                Response.Redirect(ResolveUrl("~/Pages/Workspace/WorkflowDashboard.aspx"), false);
+                Context.ApplicationInstance.CompleteRequest();
+                return;
             }
             catch (Exception ex)
             {

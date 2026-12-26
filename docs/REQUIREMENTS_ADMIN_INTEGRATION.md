@@ -20,3 +20,7 @@ School Services now links Submit Requirement, Track Requirement, and Facility As
 
 ## Workflow dashboard
 An integration-specific protected Pages/Workspace/WorkflowDashboard.aspx links all implemented pages by signed-in role. Access from My Workspace → Workflow Dashboard. This is not a replacement for the core team's Admin Dashboard. Registered page + code-behind + designer additively. Keep the actual working login/session and local connection string. Source reviewed; runtime verification remains deferred.
+
+
+## Automatic dashboard routing (lead approved)
+Successful AuthBLL authentication now clears prior account session values, sets the existing SessionHelper user session, and redirects to the role-aware WorkflowDashboard. This is an integration-branch-only login change, consistent with the developer's existing local demo login. No credential checks removed, no passwords/hashes exposed, and no Web.config changes. Production-grade session ID rotation and secure logout remain lead-owned integration gates; preserve or reconcile the core team's later login improvements before merging upstream. No new runtime verification performed.
